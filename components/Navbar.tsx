@@ -2,6 +2,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useState, useEffect } from "react";
 import { Menu, X, ArrowRight, ChevronDown, Flag } from "lucide-react";
 import { Button } from "./ui/Button";
@@ -47,12 +48,15 @@ export default function Navbar() {
                     {/* Logo */}
                     <div className="flex-shrink-0 flex items-center gap-2">
                         <Link href="/" className="flex items-center gap-2 group">
-                            <div className="bg-indigo-600 rounded-lg p-1.5 transition-transform group-hover:rotate-6">
-                                <Flag className="h-6 w-6 text-white transform -scale-x-100" />
-                            </div>
-                            <span className={`font-extrabold text-2xl tracking-tighter ${scrolled ? 'text-gray-900' : 'text-indigo-950'}`}>
-                                Bridge<span className="text-indigo-600">Tunisia</span>
-                            </span>
+                            <Image
+                                src="/logo.png"
+                                alt="TunCoTalent"
+                                width={500}
+                                height={200}
+                                className={`w-auto object-contain transition-all duration-300 ${scrolled ? 'h-20 md:h-24' : 'h-24 md:h-36'}`}
+                                unoptimized
+                                priority
+                            />
                         </Link>
                     </div>
 

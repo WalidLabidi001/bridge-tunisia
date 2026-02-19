@@ -65,7 +65,7 @@ export default function Footer() {
                     </div>
                 </div>
                 <div className="mt-12 border-t border-white/10 pt-8 sm:mt-12 md:flex md:items-center md:justify-between">
-                    <p className="text-xs leading-5 text-gray-400">&copy; {new Date().getFullYear()} Bridge Tunisia. Tous droits réservés.</p>
+                    <p className="text-xs leading-5 text-gray-400">&copy; {new Date().getFullYear()} TunCoTalent. Tous droits réservés.</p>
                 </div>
             </div>
         </footer>
