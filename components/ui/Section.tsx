@@ -23,7 +23,7 @@ export const Section: FC<SectionProps> = ({
         white: 'bg-white',
         light: 'bg-gray-50',
         dark: 'bg-gray-900 text-white',
-        primary: 'bg-indigo-700 text-white',
+        primary: 'bg-[#1B6AB3] text-white',
         ghost: 'bg-transparent',
     };
 
@@ -74,10 +74,10 @@ export const SectionHeader: FC<{
             )}
         >
             {title}
-            <span className="block h-1 w-20 bg-indigo-500 rounded mt-4 mx-auto md:mx-0 opacity-80" />
+            <span className="block h-1 w-20 bg-[#1B6AB3] rounded mt-4 mx-auto md:mx-0 opacity-80" />
         </h2>
         {subtitle && (
-            <p className={cn('text-lg md:text-xl font-medium leading-relaxed', light ? 'text-indigo-100' : 'text-gray-500')}>
+            <p className={cn('text-lg md:text-xl font-medium leading-relaxed', light ? 'text-blue-100' : 'text-gray-500')}>
                 {subtitle}
             </p>
         )}

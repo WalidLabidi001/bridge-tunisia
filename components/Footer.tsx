@@ -1,71 +1,80 @@
+"use client";
 
-import Link from 'next/link';
+import Link from "next/link";
+import Image from "next/image";
+import { useTranslation } from "@/lib/i18n";
+import { useRevealUp, useRevealStagger } from "@/hooks/useScrollReveal";
 
 export default function Footer() {
+    const { t } = useTranslation();
+    const brand = useRevealUp();
+    const cols = useRevealStagger();
+
     return (
-        <footer className="bg-gray-900 border-t border-gray-800 text-white">
-            <div className="mx-auto max-w-7xl px-6 py-12 lg:px-8">
-                <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <footer className="bg-[#0c1f36] text-white relative overflow-hidden">
+            {/* Subtle decorative elements */}
+            <div className="absolute top-0 right-0 w-72 h-72 bg-[#1B6AB3]/5 rounded-full blur-3xl"></div>
+            <div className="absolute bottom-0 left-0 w-72 h-72 bg-[#E8841A]/5 rounded-full blur-3xl"></div>
+
+            <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8 relative z-10">
+                <div ref={cols.ref} className={`grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 ${cols.className}`}>
+                    {/* ── Brand ── */}
+                    <div className="lg:col-span-1">
+                        <Link href="/" className="flex items-center gap-2.5 mb-4">
+                            <div className="relative w-10 h-10">
+                                <Image src="/logo.png" alt="TunCoTalents" fill className="object-contain" />
+                            </div>
+                            <div className="flex flex-col">
+                                <span className="text-lg font-extrabold tracking-tight leading-none">
+                                    <span className="text-[#4A9FE5]">TunCo</span><span className="text-[#E8841A]">Talents</span>
+                                </span>
+                            </div>
+                        </Link>
+                        <p className="text-sm text-gray-400 leading-relaxed max-w-xs">{t('footer.tagline')}</p>
+                    </div>
+
+                    {/* ── Services ── */}
                     <div>
-                        <h3 className="text-sm font-semibold leading-6 text-white uppercase tracking-wider">Services</h3>
-                        <ul role="list" className="mt-6 space-y-4">
-                            <li>
-                                <Link href="/services/staff-augmentation" className="text-sm leading-6 text-gray-300 hover:text-white transition">Staff Augmentation</Link>
-                            </li>
-                            <li>
-                                <Link href="/services/outsourcing" className="text-sm leading-6 text-gray-300 hover:text-white transition">Delivery & Outsourcing</Link>
-                            </li>
-                            <li>
-                                <Link href="/services/consulting" className="text-sm leading-6 text-gray-300 hover:text-white transition">Digital Consulting</Link>
-                            </li>
-                            <li>
-                                <Link href="/services/training" className="text-sm leading-6 text-gray-300 hover:text-white transition">Academy & Training</Link>
-                            </li>
+                        <h4 className="text-xs font-bold text-white/60 uppercase tracking-[0.2em] mb-5">{t('footer.services')}</h4>
+                        <ul className="space-y-3 text-sm text-gray-400">
+                            <li><Link href="/services/staff-augmentation" className="hover:text-[#E8841A] transition-colors duration-200">{t('footer.staffAug')}</Link></li>
+                            <li><Link href="/services/outsourcing" className="hover:text-[#E8841A] transition-colors duration-200">{t('footer.outsourcing')}</Link></li>
+                            <li><Link href="/services/consulting" className="hover:text-[#E8841A] transition-colors duration-200">{t('footer.consulting')}</Link></li>
+                            <li><Link href="/services/training" className="hover:text-[#E8841A] transition-colors duration-200">{t('footer.training')}</Link></li>
                         </ul>
                     </div>
+
+                    {/* ── Company ── */}
                     <div>
-                        <h3 className="text-sm font-semibold leading-6 text-white uppercase tracking-wider">Entreprise</h3>
-                        <ul role="list" className="mt-6 space-y-4">
-                            <li>
-                                <Link href="/about" className="text-sm leading-6 text-gray-300 hover:text-white transition">À Propos</Link>
-                            </li>
-                            <li>
-                                <Link href="/careers" className="text-sm leading-6 text-gray-300 hover:text-white transition">Carrières</Link>
-                            </li>
-                            <li>
-                                <Link href="/blog" className="text-sm leading-6 text-gray-300 hover:text-white transition">Blog</Link>
-                            </li>
-                            <li>
-                                <Link href="/contact" className="text-sm leading-6 text-gray-300 hover:text-white transition">Contact</Link>
-                            </li>
+                        <h4 className="text-xs font-bold text-white/60 uppercase tracking-[0.2em] mb-5">{t('footer.company')}</h4>
+                        <ul className="space-y-3 text-sm text-gray-400">
+                            <li><Link href="/about" className="hover:text-[#E8841A] transition-colors duration-200">{t('footer.about')}</Link></li>
+                            <li><Link href="/careers" className="hover:text-[#E8841A] transition-colors duration-200">{t('footer.careers')}</Link></li>
+                            <li><Link href="/blog" className="hover:text-[#E8841A] transition-colors duration-200">{t('footer.blog')}</Link></li>
+                            <li><Link href="/contact" className="hover:text-[#E8841A] transition-colors duration-200">{t('footer.contact')}</Link></li>
                         </ul>
                     </div>
+
+                    {/* ── Contact ── */}
                     <div>
-                        <h3 className="text-sm font-semibold leading-6 text-white uppercase tracking-wider">Légal</h3>
-                        <ul role="list" className="mt-6 space-y-4">
-                            <li>
-                                <Link href="#" className="text-sm leading-6 text-gray-300 hover:text-white transition">Confidentialité</Link>
-                            </li>
-                            <li>
-                                <Link href="#" className="text-sm leading-6 text-gray-300 hover:text-white transition">Conditions Générales</Link>
-                            </li>
-                            <li>
-                                <Link href="#" className="text-sm leading-6 text-gray-300 hover:text-white transition">Politique Cookies</Link>
-                            </li>
-                        </ul>
-                    </div>
-                    <div>
-                        <h3 className="text-sm font-semibold leading-6 text-white uppercase tracking-wider">Contact & Emplacement</h3>
-                        <ul role="list" className="mt-6 space-y-4 text-sm text-gray-300">
-                            <li>📍 Tunis, Tunisie</li>
-                            <li>📍 Kinshasa, RDC</li>
-                            <li>📧 contact@smartways-innovation.com</li>
-                            <li>📞 +243 82 000 0000</li>
+                        <h4 className="text-xs font-bold text-white/60 uppercase tracking-[0.2em] mb-5">{t('footer.contactInfo')}</h4>
+                        <ul className="space-y-3 text-sm text-gray-400">
+                            <li>Sfax, Tunisie — Route Soukra km 4</li>
+                            <li>Kinshasa, RDC — Anc. Galeries Présidentielles, 1M3</li>
+                            <li><a href="mailto:contact@smartways-innovation.com" className="text-[#4A9FE5] hover:text-white transition-colors">contact@smartways-innovation.com</a></li>
+                            <li><a href="mailto:direction@groupe-atuajunior.com" className="text-[#4A9FE5] hover:text-white transition-colors">direction@groupe-atuajunior.com</a></li>
+                            <li><a href="tel:+21620406511" className="hover:text-white transition-colors">+216 20 406 511</a></li>
+                            <li><a href="tel:+243827445329" className="hover:text-white transition-colors">+243 827 445 329</a></li>
                         </ul>
                     </div>
                 </div>
-                <div className="mt-12 border-t border-white/10 pt-8 sm:mt-12 md:flex md:items-center md:justify-between">
-                    <p className="text-xs leading-5 text-gray-400">&copy; {new Date().getFullYear()} TunCoTalent. Tous droits réservés.</p>
+
+                <div className="mt-14 border-t border-white/[0.06] pt-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                    <p className="text-xs text-gray-500">© {new Date().getFullYear()} TunCoTalents. {t('footer.copyright')}</p>
+                    <div className="flex gap-6 text-xs text-gray-500">
+                        <Link href="/privacy" className="hover:text-white transition-colors">{t('footer.privacy')}</Link>
+                        <Link href="/terms" className="hover:text-white transition-colors">{t('footer.terms')}</Link>
+                    </div>
                 </div>
             </div>
         </footer>

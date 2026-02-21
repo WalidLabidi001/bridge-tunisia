@@ -1,8 +1,14 @@
 @import "tailwindcss";
 
 :root {
+  --brand-blue: #1B6AB3;
+  --brand-blue-dark: #145A96;
+  --brand-blue-light: #E8F1FA;
+  --brand-orange: #E8841A;
+  --brand-orange-dark: #CC7015;
+  --brand-orange-light: #FDF0E2;
   --background: #ffffff;
-  --foreground: #0f172a;
+  --foreground: #1a1a2e;
 }
 
 body {
@@ -10,6 +16,90 @@ body {
   color: var(--foreground);
 }
 
+/* ═══════ SCROLL REVEAL ANIMATIONS ═══════ */
+.sr-hidden {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sr-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.sr-hidden-left {
+  opacity: 0;
+  transform: translateX(-60px);
+  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sr-hidden-right {
+  opacity: 0;
+  transform: translateX(60px);
+  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sr-visible-x {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.sr-hidden-scale {
+  opacity: 0;
+  transform: scale(0.92);
+  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sr-visible-scale {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Staggered children */
+.sr-stagger>* {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sr-stagger.sr-visible>*:nth-child(1) {
+  transition-delay: 0s;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.sr-stagger.sr-visible>*:nth-child(2) {
+  transition-delay: 0.1s;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.sr-stagger.sr-visible>*:nth-child(3) {
+  transition-delay: 0.2s;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.sr-stagger.sr-visible>*:nth-child(4) {
+  transition-delay: 0.3s;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.sr-stagger.sr-visible>*:nth-child(5) {
+  transition-delay: 0.4s;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.sr-stagger.sr-visible>*:nth-child(6) {
+  transition-delay: 0.5s;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ═══════ UTILITY ANIMATIONS ═══════ */
 @layer utilities {
   .animation-delay-2000 {
     animation-delay: 2s;
@@ -44,7 +134,7 @@ body {
   }
 
   50% {
-    transform: translateY(-20px);
+    transform: translateY(-16px);
   }
 
   100% {
@@ -53,7 +143,7 @@ body {
 }
 
 .animate-float {
-  animation: float 6s ease-in-out infinite;
+  animation: float 5s ease-in-out infinite;
 }
 
 @keyframes fadeInUp {
@@ -72,6 +162,146 @@ body {
   animation: fadeInUp 0.8s ease-out forwards;
 }
 
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.8s ease-out forwards;
+}
+
+@keyframes pulse-glow {
+
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(27, 106, 179, 0.3);
+  }
+
+  50% {
+    box-shadow: 0 0 20px 6px rgba(27, 106, 179, 0.15);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
 .perspective-1000 {
   perspective: 1000px;
+}
+
+/* Down reveal */
+.sr-hidden-down {
+  opacity: 0;
+  transform: translateY(-40px);
+  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sr-visible-down {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Rotate in */
+.sr-hidden-rotate {
+  opacity: 0;
+  transform: rotate(-3deg) translateY(30px);
+  transition: all 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sr-visible-rotate {
+  opacity: 1;
+  transform: rotate(0) translateY(0);
+}
+
+/* Shimmer effect for cards on hover */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.hover-shimmer:hover::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+/* ═══════ BRAND ACCENT CLASSES ═══════ */
+.text-brand-blue {
+  color: var(--brand-blue);
+}
+
+.text-brand-orange {
+  color: var(--brand-orange);
+}
+
+.bg-brand-blue {
+  background-color: var(--brand-blue);
+}
+
+.bg-brand-orange {
+  background-color: var(--brand-orange);
+}
+
+.bg-brand-blue-light {
+  background-color: var(--brand-blue-light);
+}
+
+.bg-brand-orange-light {
+  background-color: var(--brand-orange-light);
+}
+
+.border-brand-blue {
+  border-color: var(--brand-blue);
+}
+
+.border-brand-orange {
+  border-color: var(--brand-orange);
+}
+
+/* Gradient using brand colors */
+.bg-brand-gradient {
+  background: linear-gradient(135deg, #0f2a4a 0%, #1B6AB3 50%, #145A96 100%);
+}
+
+.bg-brand-gradient-warm {
+  background: linear-gradient(135deg, #1B6AB3 0%, #E8841A 100%);
+}
+
+/* ═══════ SMOOTH SCROLLBAR ═══════ */
+html {
+  scroll-behavior: smooth;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
 }
